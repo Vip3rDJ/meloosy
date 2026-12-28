@@ -1,18 +1,23 @@
-# Meloosy — D1 connection update
+# Meloosy — actualización de autenticación (primer prototipo)
 
-This update connects the Cloudflare Worker to the existing D1 database using the `DB` binding and adds the first database migration.
+## Archivos
+- `src/index.js`: API de registro, verificación de email, inicio/cierre de sesión y consulta de sesión.
+- `public/`: interfaz de registro y acceso.
+- `migrations/0002_auth.sql`: tablas de autenticación.
+- `wrangler.jsonc`: conserva el binding D1 existente.
 
-## Files to upload
-- `wrangler.jsonc` (replace the existing file)
-- `src/index.js` (replace the existing file)
-- `migrations/0001_initial_schema.sql` (new file)
+## Requisitos en Cloudflare
+- Binding D1 llamado `DB` apuntando a `meloosy-db`.
+- Secret `RESEND_API_KEY` ya configurado.
 
-After committing the files to GitHub, apply the migration once with:
+## Importante: destinatarios de prueba
+El remitente `onboarding@resend.dev` solo permite enviar a la dirección autorizada en la cuenta Resend. Para abrir el registro a amigos será necesario verificar un dominio de envío y cambiar el remitente en `sendVerificationEmail`.
 
-```bash
-npx wrangler d1 migrations apply meloosy-db --remote
-```
+## Despliegue
+Sube los archivos respetando las carpetas y confirma el commit. Cloudflare Workers Builds debe desplegar el nuevo commit.
 
-Then deploy the Worker from the Cloudflare dashboard. The `/api/health` endpoint will report whether D1 is connected.
+## Migración
+Antes de probar el registro, ejecuta el contenido de `migrations/0002_auth.sql` una sola vez en la consola D1. No vuelvas a ejecutar `0001_initial_schema.sql`.
 
-Do not put API tokens or passwords in this repository.
+## Limitaciones del prototipo
+Este es un primer flujo funcional, no un sistema listo para producción. Antes de abrirlo públicamente hay que añadir limitación de intentos por IP/cuenta, protección anti-bots, recuperación de contraseña, reenvío seguro de código, controles de abuso, política de privacidad/consentimiento, y pruebas de seguridad. La fecha de nacimiento se valida para mayoría de edad y solo se conserva el año en `profiles`.

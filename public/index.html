@@ -1,49 +1,28 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Meloosy: una canción puede ser el principio de una conexión.">
-  <title>Meloosy — Una canción. Dos personas. Una conexión.</title>
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827"><meta name="description" content="Meloosy: una canción puede ser el principio de una conexión.">
+  <title>Meloosy — Una canción. Dos personas. Una conexión.</title><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main class="shell">
-    <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Meloosy inicio">meloosy<span>.</span></a>
-      <span class="tag">MÚSICA · CONEXIONES</span>
-    </header>
-
+    <header class="topbar"><a class="wordmark" href="/" aria-label="Meloosy inicio">meloosy<span>.</span></a><span class="tag">MÚSICA · CONEXIONES</span></header>
     <section class="hero">
       <div class="eyebrow"><span class="pulse"></span> TU MÚSICA PUEDE ACERCARTE A ALGUIEN</div>
       <h1>Una canción.<br><span>Dos personas.</span><br>Una conexión.</h1>
       <p class="intro">Descubre personas a través de las canciones que os hacen sentir algo parecido. Primero la música. La conexión, después.</p>
-      <div class="actions">
-        <button id="demoButton" class="primary">Descubrir Meloosy <span aria-hidden="true">↗</span></button>
-        <span class="note">Estamos preparando la primera versión.</span>
-      </div>
+      <div class="actions"><button id="openRegister" class="primary">Crear mi cuenta <span aria-hidden="true">↗</span></button><button id="openLogin" class="secondary">Iniciar sesión</button><span class="note">Primera versión de pruebas.</span></div>
     </section>
-
-    <section class="music-card" aria-label="Ejemplo de canción del día">
-      <div class="card-head"><span>LA CANCIÓN DE HOY</span><span class="live"><i></i> EJEMPLO</span></div>
-      <div class="track-row">
-        <div class="art" aria-hidden="true"><span>♫</span></div>
-        <div class="track-info"><strong>Tu canción, tu mundo</strong><span>Una elección que habla de ti</span></div>
-        <div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-      </div>
-      <div class="card-foot"><span>24 HORAS PARA COINCIDIR</span><span>01 / 01</span></div>
-    </section>
-
+    <section class="music-card" aria-label="Ejemplo de canción del día"><div class="card-head"><span>LA CANCIÓN DE HOY</span><span class="live"><i></i> EJEMPLO</span></div><div class="track-row"><div class="art" aria-hidden="true"><span>♫</span></div><div class="track-info"><strong>Tu canción, tu mundo</strong><span>Una elección que habla de ti</span></div><div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div><div class="card-foot"><span>24 HORAS PARA COINCIDIR</span><span>01 / 01</span></div></section>
     <footer><span>© 2026 Meloosy</span><span id="status">Comprobando conexión…</span></footer>
   </main>
-  <dialog id="welcomeDialog">
-    <button class="close" id="closeDialog" aria-label="Cerrar">×</button>
-    <div class="dialog-mark">meloosy<span>.</span></div>
-    <h2>La música nos conecta.</h2>
-    <p>Esta es la primera base visual del proyecto. Estamos construyendo el registro, los perfiles y las coincidencias reales.</p>
-    <button class="primary" id="okDialog">¡Tengo ganas de probarla!</button>
+  <dialog id="authDialog"><button class="close" id="closeDialog" aria-label="Cerrar">×</button><div class="dialog-mark">meloosy<span>.</span></div>
+    <section id="registerView"><h2>Empieza por tu música.</h2><p>Crea tu cuenta. Meloosy es un espacio exclusivo para mayores de 18 años.</p><form id="registerForm"><label>Alias<input name="alias" minlength="2" maxlength="24" autocomplete="nickname" required></label><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label><label>Fecha de nacimiento<input name="birthDate" type="date" autocomplete="bday" required></label><label>Contraseña<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><small>Al menos 10 caracteres.</small></label><button class="primary full" type="submit">Crear cuenta</button></form><p class="switch">¿Ya tienes cuenta? <button type="button" class="link" id="toLogin">Inicia sesión</button></p></section>
+    <section id="verifyView" hidden><h2>Comprueba tu correo.</h2><p>Te hemos enviado un código de seis cifras. Caduca en 10 minutos.</p><form id="verifyForm"><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label><label>Código de verificación<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><button class="primary full" type="submit">Verificar correo</button></form></section>
+    <section id="loginView" hidden><h2>Qué bueno verte.</h2><p>Entra en tu espacio musical.</p><form id="loginForm"><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><button class="primary full" type="submit">Iniciar sesión</button></form><p class="switch">¿Aún no tienes cuenta? <button type="button" class="link" id="toRegister">Crear cuenta</button></p></section>
+    <section id="accountView" hidden><h2>¡Hola, <span id="accountAlias">músico</span>!</h2><p>Tu cuenta está verificada. Pronto podrás elegir tu primera canción.</p><button class="secondary full" id="logoutButton">Cerrar sesión</button></section>
+    <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
   </dialog>
   <script src="/app.js"></script>
-</body>
-</html>
+</body></html>
