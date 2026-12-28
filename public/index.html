@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Meloosy: una canción puede ser el principio de una conexión.">
+  <title>Meloosy — Una canción. Dos personas. Una conexión.</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Meloosy inicio">meloosy<span>.</span></a>
+      <span class="tag">MÚSICA · CONEXIONES</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> TU MÚSICA PUEDE ACERCARTE A ALGUIEN</div>
+      <h1>Una canción.<br><span>Dos personas.</span><br>Una conexión.</h1>
+      <p class="intro">Descubre personas a través de las canciones que os hacen sentir algo parecido. Primero la música. La conexión, después.</p>
+      <div class="actions">
+        <button id="demoButton" class="primary">Descubrir Meloosy <span aria-hidden="true">↗</span></button>
+        <span class="note">Estamos preparando la primera versión.</span>
+      </div>
+    </section>
+
+    <section class="music-card" aria-label="Ejemplo de canción del día">
+      <div class="card-head"><span>LA CANCIÓN DE HOY</span><span class="live"><i></i> EJEMPLO</span></div>
+      <div class="track-row">
+        <div class="art" aria-hidden="true"><span>♫</span></div>
+        <div class="track-info"><strong>Tu canción, tu mundo</strong><span>Una elección que habla de ti</span></div>
+        <div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+      <div class="card-foot"><span>24 HORAS PARA COINCIDIR</span><span>01 / 01</span></div>
+    </section>
+
+    <footer><span>© 2026 Meloosy</span><span id="status">Comprobando conexión…</span></footer>
+  </main>
+  <dialog id="welcomeDialog">
+    <button class="close" id="closeDialog" aria-label="Cerrar">×</button>
+    <div class="dialog-mark">meloosy<span>.</span></div>
+    <h2>La música nos conecta.</h2>
+    <p>Esta es la primera base visual del proyecto. Estamos construyendo el registro, los perfiles y las coincidencias reales.</p>
+    <button class="primary" id="okDialog">¡Tengo ganas de probarla!</button>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
