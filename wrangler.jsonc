@@ -6,5 +6,13 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "meloosy-db",
+      "database_id": "598a19a8-27ec-4048-8a3d-bcea1a911b9c",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

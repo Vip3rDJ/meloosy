@@ -1,24 +1,18 @@
-# Meloosy
+# Meloosy — D1 connection update
 
-Primera base desplegable de Meloosy con Cloudflare Workers y Static Assets.
+This update connects the Cloudflare Worker to the existing D1 database using the `DB` binding and adds the first database migration.
 
-## Requisitos
-- Node.js 20 o superior
-- Cuenta de Cloudflare
+## Files to upload
+- `wrangler.jsonc` (replace the existing file)
+- `src/index.js` (replace the existing file)
+- `migrations/0001_initial_schema.sql` (new file)
 
-## Desarrollo local
+After committing the files to GitHub, apply the migration once with:
+
 ```bash
-npm install
-npm run dev
+npx wrangler d1 migrations apply meloosy-db --remote
 ```
 
-## Despliegue
-```bash
-npx wrangler login
-npm run deploy
-```
+Then deploy the Worker from the Cloudflare dashboard. The `/api/health` endpoint will report whether D1 is connected.
 
-## Estado de esta versión
-- Interfaz inicial responsive.
-- Worker con endpoint `GET /api/health`.
-- Todavía no incluye registro, autenticación, D1 ni coincidencias entre usuarios. Esos módulos se añadirán en los siguientes pasos.
+Do not put API tokens or passwords in this repository.
